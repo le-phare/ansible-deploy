@@ -52,3 +52,10 @@ failure, retries or delays.
 For example, if you have two servers `foo` and `bar` behind `https://www.acme.com` and you use `web` adapter,
 cachetool will only clear caches on one server behind your load balancer depending on its strategy.
 However, using the fastcgi adapter ensures that caches are cleared on both `foo` and `bar` servers.
+
+### HTTP Basic protected environments
+
+With `lephare_http_basic_secure: true`, the generated `.cachetool.yaml` passes the HTTP Basic credentials to the `web`
+adapter (`webBasicAuth`). The default `lephare_http_basic_whitelist_path` only exempts the temporary script cachetool
+creates (`^/cachetool-[0-9a-f.]+\.php$`). Do not widen it to a prefix such as `^/cachetool-.*`: any matching path,
+existing or not, would then reach the application without authentication. The `fastcgi` adapter needs no exemption at all.
