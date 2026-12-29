@@ -23,6 +23,7 @@ USER ansible
 
 COPY --chown=1000:1000 ./requirements.yml /tmp/requirements.yml
 
-RUN ansible-galaxy install -r /tmp/requirements.yml
+RUN ansible-galaxy role install -r /tmp/requirements.yml && \
+    ansible-galaxy collection install --offline -r /tmp/requirements.yml
 
 COPY --chown=1000:1000 . /home/ansible/.ansible/roles/lephare.ansible-deploy/
