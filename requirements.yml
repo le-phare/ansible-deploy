@@ -4,8 +4,16 @@ roles:
     src: https://github.com/le-phare/ansible-db-pull
     version: v1.6.2
 
+  # must precede cbrunnkvist.ansistrano-symfony-deploy, whose meta would otherwise fetch it from Galaxy
+  - name: ansistrano.deploy
+    src: https://github.com/ansistrano/deploy
+    version: 4.7.0
+
   - name: cbrunnkvist.ansistrano-symfony-deploy
     src: https://github.com/le-phare/ansistrano-symfony-deploy
+    version: v2.0.0
 
 collections:
-  - name: bitwarden.secrets
+  - name: https://github.com/bitwarden/sm-ansible.git
+    type: git
+    version: 3cfa88f30014083cf87f05439db21255d2660296 # 1.0.2 (upstream has no tags)
