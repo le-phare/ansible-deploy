@@ -1,16 +1,19 @@
 ---
 roles:
   - name: db-pull
-    src: https://github.com/le-phare/ansible-db-pull
+    src: https://github.com/le-phare/ansible-db-pull.git
+    scm: git
     version: v1.6.2
 
   # must precede cbrunnkvist.ansistrano-symfony-deploy, whose meta would otherwise fetch it from Galaxy
   - name: ansistrano.deploy
-    src: https://github.com/ansistrano/deploy
+    src: https://github.com/ansistrano/deploy.git
+    scm: git
     version: 4.7.0
 
   - name: cbrunnkvist.ansistrano-symfony-deploy
-    src: https://github.com/le-phare/ansistrano-symfony-deploy
+    src: https://github.com/le-phare/ansistrano-symfony-deploy.git
+    scm: git
     version: v2.0.0
 
 collections:
