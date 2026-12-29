@@ -5,9 +5,11 @@ All notable changes to this project will be documented in this file. See [standa
 ## [3.2.3](https://github.com/le-phare/ansible-deploy/compare/v3.2.2...v3.2.3) (2026-12-29)
 
 
-### Bug Fixes
+### Security
 
-* **docker:** install Ansible dependencies from GitHub instead of Galaxy ([#123](https://github.com/le-phare/ansible-deploy/issues/123)) ([5fd9eea](https://github.com/le-phare/ansible-deploy/commit/5fd9eea40159a898d6275cc989b28d5ac79fd5a6))
+* **docker:** install Ansible dependencies from GitHub instead of Galaxy, after the [Ansible Galaxy security incident](https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041) ([#123](https://github.com/le-phare/ansible-deploy/issues/123)) ([5fd9eea](https://github.com/le-phare/ansible-deploy/commit/5fd9eea40159a898d6275cc989b28d5ac79fd5a6))
+
+The 3.2.2 image and earlier releases were built before the reported attack date (2026-12-07).
 
 ## [3.2.2](https://github.com/le-phare/ansible-deploy/compare/v3.2.1...v3.2.2) (2026-09-07)
 
